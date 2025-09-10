@@ -1,0 +1,2838 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>合肥数学资料平台</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+
+        body, html {
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        /* 登录页样式 */
+        .login-container {
+            height: 100vh;
+            background: url('https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-1.2.1&auto=format&fit=crop&w=2000&q=80') no-repeat center center;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .login-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 40, 80, 0.85);
+            backdrop-filter: blur(3px);
+        }
+
+        .platform-title {
+            position: absolute;
+            top: 10%;
+            text-align: center;
+            color: white;
+            z-index: 1;
+            width: 100%;
+        }
+
+        .platform-title h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+            letter-spacing: 2px;
+        }
+
+        .platform-title p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .login-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px 50px;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            width: 420px;
+            z-index: 1;
+            margin-top: 20px;
+
+        }
+
+        .login-box h2 {
+            color: #fff;
+            text-align: center;
+            margin-bottom: 35px;
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 14px;
+            color: #ddd;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 14px 14px 14px 45px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.9);
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .login-box input:focus {
+            outline: none;
+            border-color: #00aaff;
+            box-shadow: 0 0 0 3px rgba(0, 170, 255, 0.3);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #00aaff 0%, #0088cc 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+            letter-spacing: 1px;
+        }
+
+        .login-btn:hover {
+            background: linear-gradient(135deg, #0088cc 0%, #006699 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #ddd;
+        }
+
+        .remember-forgot label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .remember-forgot input {
+            margin-right: 8px;
+            width: auto;
+        }
+
+        .remember-forgot a {
+            color: #00aaff;
+            text-decoration: none;
+        }
+
+        /* 主界面样式 */
+        .main-container {
+            display: flex;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 220px;
+            background: linear-gradient(180deg, #004080 0%, #00264d 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 30px 0;
+            box-shadow: 3px 0 10px rgba(0, 0, 0, 0.15);
+            z-index: 10;
+        }
+
+        .user-profile {
+            text-align: center;
+            padding: 0 20px 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 25px;
+        }
+
+        .user-profile img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 15px;
+        }
+
+        .user-profile h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .user-profile p {
+            font-size: 13px;
+            color: #a0c8ff;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+        }
+
+        .sidebar-nav a {
+            color: white;
+            text-decoration: none;
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            transition: 0.3s;
+            margin: 5px 0;
+            border-left: 4px solid transparent;
+        }
+
+        .sidebar-nav a i {
+            margin-right: 12px;
+            font-size: 18px;
+        }
+
+        .sidebar-nav a:hover, .sidebar-nav a.active {
+            background: rgba(255, 255, 255, 0.1);
+            border-left-color: #00aaff;
+        }
+
+        .sidebar-footer {
+            padding: 20px;
+            text-align: center;
+            font-size: 13px;
+            color: #a0c8ff;
+        }
+
+        .content-area {
+            flex: 1;
+            padding: 30px;
+            background: #f5f9ff;
+            overflow-y: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            background: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .header h2 {
+            color: #004080;
+            font-size: 24px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: #f0f8ff;
+            border-radius: 8px;
+            padding: 8px 15px;
+        }
+
+        .search-box input {
+            border: none;
+            background: transparent;
+            padding: 8px;
+            width: 250px;
+            outline: none;
+        }
+
+        .search-box i {
+            color: #777;
+        }
+
+        .notification-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f0f8ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .notification-btn::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 8px;
+            height: 8px;
+            background: #ff4757;
+            border-radius: 50%;
+        }
+
+        /* 筛选区样式 */
+        .filter-section {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .filter-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            color: #004080;
+        }
+
+        .filter-title i {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .filter-bar select {
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            background: white;
+            min-width: 150px;
+            cursor: pointer;
+        }
+
+        .filter-bar button {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #00aaff 0%, #0088cc 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .filter-bar button:hover {
+            background: linear-gradient(135deg, #0088cc 0%, #006699 100%);
+        }
+
+        /* 文件列表区 */
+        .file-section {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-header h3 {
+            color: #004080;
+            font-size: 20px;
+        }
+
+        .view-options {
+            display: flex;
+            gap: 10px;
+        }
+
+        .view-options button {
+            padding: 8px 15px;
+            background: #f0f8ff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            color: #004080;
+        }
+
+        .view-options button.active {
+            background: #004080;
+            color: white;
+        }
+
+        .file-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        /* 列表视图样式 */
+        .file-list.list-view {
+            grid-template-columns: 1fr;
+        }
+
+        .file-list.list-view .file-card {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .file-list.list-view .file-icon {
+            margin-bottom: 0;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .file-list.list-view .file-content {
+            flex: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .file-list.list-view .file-meta {
+            margin-bottom: 0;
+            display: flex;
+            gap: 15px;
+        }
+
+        .file-list.list-view .file-actions {
+            margin-left: 15px;
+        }
+
+        .file-card {
+            background: #f9fbff;
+            border-radius: 10px;
+            padding: 20px;
+            transition: 0.3s;
+            border: 1px solid #e6f0ff;
+        }
+
+        .file-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .file-icon {
+            width: 50px;
+            height: 50px;
+            background: #e6f0ff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            color: #004080;
+            font-size: 20px;
+        }
+
+        .file-name {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #004080;
+        }
+
+        .file-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .file-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, #00aaff 0%, #0088cc 100%);
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .download-btn:hover {
+            background: linear-gradient(135deg, #0088cc 0%, #006699 100%);
+        }
+
+        .action-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #f0f8ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #004080;
+        }
+
+        /* 下载提示样式 */
+        .download-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4CAF50;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            z-index: 1000;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .download-notification.show {
+            transform: translateX(0);
+        }
+
+        .download-notification i {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+
+        /* 无结果提示样式 */
+        .no-results {
+            text-align: center;
+            padding: 40px 0;
+            color: #777;
+            grid-column: 1 / -1;
+        }
+
+        .no-results i {
+            font-size: 50px;
+            margin-bottom: 15px;
+            color: #ccc;
+        }
+
+        .no-results p {
+            font-size: 16px;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 80px;
+            }
+
+            .sidebar .user-profile h3,
+            .sidebar .user-profile p,
+            .sidebar-nav a span {
+                display: none;
+            }
+
+            .sidebar-nav a {
+                justify-content: center;
+            }
+
+            .sidebar-nav a i {
+                margin-right: 0;
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .file-list {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-bar {
+                flex-direction: column;
+            }
+
+            .search-box input {
+                width: 150px;
+            }
+
+            .file-list.list-view .file-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .file-list.list-view .file-content {
+                width: 100%;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .file-list.list-view .file-actions {
+                margin-left: 0;
+                margin-top: 15px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 登录页 -->
+    <div class="login-container" id="loginPage">
+        <div class="platform-title">
+            <h1>合肥数学资料平台</h1>
+            <p>专业提供中小学数学教育资源，助力教师教学与学生学习</p>
+        </div>
+
+        <div class="login-box">
+            <h2>用户登录</h2>
+            <div class="input-group">
+                <i class="fas fa-user"></i>
+                <input type="text" id="username" placeholder="用户名"  onkeypress="if(event.keyCode === 13) handleLogin()">
+            </div>
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="password" placeholder="密码"  onkeypress="if(event.keyCode === 13) handleLogin()">
+            </div>
+            <button class="login-btn" onclick="handleLogin()">登 录</button>
+
+            <div class="remember-forgot">
+                <label>
+                    <input type="checkbox"> 记住我
+                </label>
+                <a href="#">忘记密码?</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主界面 -->
+    <div class="main-container" id="mainPage" style="display:none;">
+        <!-- 侧边栏 -->
+        <div class="sidebar">
+            <div class="user-profile">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="用户头像">
+                <h3>韩老师</h3>
+                <p>数学教师</p>
+            </div>
+
+            <div class="sidebar-nav">
+                <a href="#" class="active" data-section="home">
+                    <i class="fas fa-home"></i>
+                    <span>首页</span>
+                </a>
+                <a href="#" data-section="textbooks">
+                    <i class="fas fa-book"></i>
+                    <span>电子课本</span>
+                </a>
+                <a href="#" data-section="lessons">
+                    <i class="fas fa-file-alt"></i>
+                    <span>电子教案</span>
+                </a>
+                <a href="#" data-section="ppt">
+                    <i class="fas fa-file-powerpoint"></i>
+                    <span>课件PPT</span>
+                </a>
+                <a href="#" data-section="exercises">
+                    <i class="fas fa-pencil-alt"></i>
+                    <span>随堂练习</span>
+                </a>
+                <a href="#" data-section="tests">
+                    <i class="fas fa-clipboard-list"></i>
+                    <span>单元测试</span>
+                </a>
+                <a href="#" data-section="exams">
+                    <i class="fas fa-file-pdf"></i>
+                    <span>电子试卷</span>
+                </a>
+
+            </div>
+
+            <div class="sidebar-footer">
+                <p>© 2023 合肥数学资料平台</p>
+            </div>
+        </div>
+
+        <!-- 内容区 -->
+        <div class="content-area">
+            <div class="header">
+                <h2 id="contentTitle">教学资源中心</h2>
+                <div class="header-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="headerSearchInput" placeholder="搜索资源...">
+                    </div>
+                    <div class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-title">
+                    <i class="fas fa-filter"></i>
+                    <h3>资源筛选</h3>
+                </div>
+                <div class="filter-bar">
+                    <select id="stageFilter">
+                        <option value="all">学段：全部</option>
+                        <option value="primary">小学</option>
+                        <option value="junior">初中</option>
+                        <option value="senior">高中</option>
+                    </select>
+                    <select id="gradeFilter">
+                        <option value="all">年级：全部</option>
+                        <option value="1">一年级</option>
+                        <option value="2">二年级</option>
+                        <option value="3">三年级</option>
+                        <option value="4">四年级</option>
+                        <option value="5">五年级</option>
+                        <option value="6">六年级</option>
+                        <option value="7">初一</option>
+                        <option value="8">初二</option>
+                        <option value="9">初三</option>
+                    </select>
+                    <select id="versionFilter">
+                        <option value="all">版本：全部</option>
+                        <option value="sujiao">苏教版</option>
+                        <option value="huke">沪科版</option>
+                        <option value="renjiao">人教版A版</option>
+                    </select>
+                    <select id="typeFilter">
+                        <option value="all">类型：全部</option>
+                        <option value="textbooks">电子课本</option>
+                        <option value="lessons">电子教案</option>
+                        <option value="ppt">课件PPT</option>
+                        <option value="exercises">随堂练习</option>
+                        <option value="tests">单元测试</option>
+                        <option value="exams">电子试卷</option>
+                    </select>
+                    <button id="searchBtn">搜索</button>
+                </div>
+            </div>
+
+            <div class="file-section">
+                <div class="section-header">
+                    <h3>最新资源</h3>
+                    <div class="view-options">
+                        <button class="active" id="cardViewBtn">卡片视图</button>
+                        <button id="listViewBtn">列表视图</button>
+                    </div>
+                </div>
+
+                <div class="file-list" id="fileList">
+                    <!-- 电子课本 -->
+                    <div class="file-card" data-type="textbooks" data-stage="junior" data-grade="1" data-version="sujiao">
+                        <div class="file-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h4 class="file-name">苏教版一年级数学上册电子课本</h4>
+                        <div class="file-meta">
+                            <span>PDF文档</span>
+                            <span>12.5 MB</span>
+                        </div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版一年级数学上册电子课本" data-url="https://123-184-221-22.pd1.cjjd19.com:30443/download-cdn.123295.com/123-67/f24dcc15/1811969873-0/f24dcc15cda64169f4a6ce42aca10843/c-m20?v=5&t=1757557711&s=1757557711f0b04312bccb94992762e82ab43b7c22&r=5FZVV0&bzc=2&bzs=313833333736353333383a32363538323235333a31323331393337393a31383333373635333338&bzp=0&bi=418209128&filename=%E8%8B%8F%E6%95%99%E7%89%881%E5%B9%B4%E7%BA%A7%E6%95%B0%E5%AD%A6%E4%B8%8A%E5%86%8C%E3%80%90%E9%AB%98%E6%B8%85%E6%95%99%E6%9D%90%E3%80%91.pdf&x-mf-biz-cid=3ec412b1-d4d3-4989-b9dd-2d093b678924-6eaa77&auto_redirect=0&ndcp=1&cache_type=1&xmfcid=6b73fe91-d688-4f35-9b68-de8cf3d4dafd9478eae86e8">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                                        <!-- 苏教版小学1-6年级 -->
+                    <div class="file-card" data-type="textbooks" data-stage="junior" data-grade="1" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-book"></i></div>
+                        <h4 class="file-name">苏教版一年级数学下册电子课本</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>12.8 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版一年级数学下册电子课本" data-url="https://123-184-221-23.pd1.cjjd19.com:30443/download-cdn.123295.com/123-35/d7028fba/1811969873-0/d7028fbacc8eb6bbec58575bc3b99823/c-m23?v=5&t=1757558262&s=1757558262bd5358cfd36f823be6492a9b486f4870&r=YGEFF9&bzc=2&bzs=313833333736353333383a32363538323235343a31313738353837383a31383333373635333338&bzp=0&bi=418209128&filename=%E8%8B%8F%E6%95%99%E7%89%881%E5%B9%B4%E7%BA%A7%E6%95%B0%E5%AD%A6%E4%B8%8B%E5%86%8C%E3%80%90%E9%AB%98%E6%B8%85%E6%95%99%E6%9D%90%E3%80%91.pdf&x-mf-biz-cid=8277e118-3c98-4825-9799-cf6444687434-6eaa77&auto_redirect=0&ndcp=1&cache_type=1&xmfcid=e43b7951-acce-46e3-b47d-a30c247a451e9578eae86e8">
+                                <i class="fas fa-download"></i> 下载</button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 二年级 -->
+                    <div class="file-card" data-type="textbooks" data-stage="junior" data-grade="2" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-book"></i></div>
+                        <h4 class="file-name">苏教版二年级数学上册电子课本</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>13.1 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版二年级数学上册电子课本" data-url="https://123-184-221-26.pd1.cjjd19.com:30443/download-cdn.123295.com/123-625/b9c055a7/1811969873-0/b9c055a77087840929bafc0c89cdb671/c-m23?v=5&t=1757558533&s=17575585332f2842ee2b5d76170be8e24fa2e5fcd5&r=LBQG90&bzc=2&bzs=313833333736353333383a32363538323235363a31303737383935353a31383333373635333338&bzp=0&bi=418209128&filename=%E8%8B%8F%E6%95%99%E7%89%882%E5%B9%B4%E7%BA%A7%E6%95%B0%E5%AD%A6%E4%B8%8A%E5%86%8C%E3%80%90%E9%AB%98%E6%B8%85%E6%95%99%E6%9D%90%E3%80%91.pdf&x-mf-biz-cid=402fd18d-662d-441b-9581-bf5b1217be28-c4937c&auto_redirect=0&ndcp=1&cache_type=1&xmfcid=a9912b99-9e51-46dc-b001-ec16875b6fd99378eae86e8">
+                                 <i class="fas fa-download"></i> 下载</button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="textbooks" data-stage="junior" data-grade="2" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-book"></i></div>
+                        <h4 class="file-name">苏教版二年级数学下册电子课本</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>12.9 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版二年级数学下册电子课本" data-url="https://123-184-221-23.pd1.cjjd19.com:30443/download-cdn.123295.com/123-807/0e755fa4/1811969873-0/0e755fa408e4a415773cc941707e4727/c-m23?v=5&t=1757559074&s=1757559074a2160cd7e3519ba1a70f80b3919b8c13&r=K07MWL&bzc=2&bzs=313833333736353333383a32363538323235373a31303630373235393a31383333373635333338&bzp=0&bi=418209128&filename=%E8%8B%8F%E6%95%99%E7%89%882%E5%B9%B4%E7%BA%A7%E6%95%B0%E5%AD%A6%E4%B8%8B%E5%86%8C%E3%80%90%E9%AB%98%E6%B8%85%E6%95%99%E6%9D%90%E3%80%91.pdf&x-mf-biz-cid=9d367558-2011-4566-a00e-e4258cd1ca90-584000&auto_redirect=0&ndcp=1&cache_type=1&xmfcid=3521bd1c-6337-452a-a210-7e76629c23e29578eae86e8">
+                                 <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 三年级 -->
+                    <div class="file-card" data-type="textbooks" data-stage="junior" data-grade="3" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-book"></i></div>
+                        <h4 class="file-name">苏教版三年级数学上册电子课本</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>13.3 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版三年级数学上册电子课本" data-url="https://123-184-221-22.pd1.cjjd19.com:30443/download-cdn.123295.com/123-910/2cd9a3e2/1811969873-0/2cd9a3e2e50de8b69b8dc7f8997a978e/c-m23?v=5&t=1757559141&s=1757559141ab355e15236753a78eaeb45ddfe0de38&r=9A60TZ&bzc=2&bzs=313833333736353333383a32363538323236353a31313132323231303a31383333373635333338&bzp=0&bi=418209128&filename=%E8%8B%8F%E6%95%99%E7%89%883%E5%B9%B4%E7%BA%A7%E6%95%B0%E5%AD%A6%E4%B8%8A%E5%86%8C%E3%80%90%E9%AB%98%E6%B8%85%E6%95%99%E6%9D%90%E3%80%91.pdf&x-mf-biz-cid=5dad8d6a-304c-4bd6-a550-aa60b04190df-c4937c&auto_redirect=0&ndcp=1&cache_type=1&xmfcid=1ead488b-1954-4303-a6cf-5412b4f430849578eae86e8">
+                                 <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="textbooks" data-stage="junior" data-grade="3" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-book"></i></div>
+                        <h4 class="file-name">苏教版三年级数学下册电子课本</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>12.7 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版三年级数学下册电子课本" data-url="https://123-184-221-22.pd1.cjjd19.com:30443/download-cdn.123295.com/123-110/9182ffc8/1811969873-0/9182ffc8fc8bc495b0965eed9990986e/c-m23?v=5&t=1757559269&s=1757559269cacd81fb56c5b8dd2e75fc33d26659ae&r=WEG8HH&bzc=2&bzs=313833333736353333383a32363538323235383a31313431313737323a31383333373635333338&bzp=0&bi=418209128&filename=%E8%8B%8F%E6%95%99%E7%89%883%E5%B9%B4%E7%BA%A7%E6%95%B0%E5%AD%A6%E4%B8%8B%E5%86%8C%E3%80%90%E9%AB%98%E6%B8%85%E6%95%99%E6%9D%90%E3%80%91.pdf&x-mf-biz-cid=9c6e1286-81f8-404c-88ce-8df69a082c20-c4937c&auto_redirect=0&ndcp=1&cache_type=1&xmfcid=8ebef134-8afa-438a-9939-13fdafab411d9378eae86e8">
+                                 <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 四年级 -->
+                    <div class="file-card" data-type="textbooks" data-stage="junior" data-grade="4" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-book"></i></div>
+                        <h4 class="file-name">苏教版四年级数学上册电子课本</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>13.0 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版四年级数学上册电子课本" data-url="https://123-184-221-23.pd1.cjjd19.com:30443/download-cdn.123295.com/123-304/73dc2019/1811969873-0/73dc20198af116a49ece7155fabe7130/c-m23?v=5&t=1757559475&s=1757559475be031b6d1e911eaa199b882bbfa754ca&r=AH62GB&bzc=2&bzs=313833333736353333383a32363538323235393a31303638353932333a31383333373635333338&bzp=0&bi=418209128&filename=%E8%8B%8F%E6%95%99%E7%89%884%E5%B9%B4%E7%BA%A7%E6%95%B0%E5%AD%A6%E4%B8%8A%E5%86%8C%E3%80%90%E9%AB%98%E6%B8%85%E6%95%99%E6%9D%90%E3%80%91.pdf&x-mf-biz-cid=cba986e0-845b-4799-87e3-c089e6daa48e-584000&auto_redirect=0&ndcp=1&cache_type=1&xmfcid=0ca07706-d56e-45eb-a4f4-5fb57e53ef1e9578eae86e8">
+                                 <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="textbooks" data-stage="junior" data-grade="4" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-book"></i></div>
+                        <h4 class="file-name">苏教版四年级数学下册电子课本</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>12.6 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版四年级数学下册电子课本" data-url="https://123-184-221-25.pd1.cjjd19.com:30443/download-cdn.123295.com/123-998/63ee2997/1811969873-0/63ee29970c7642d2c69869591aafebe6/c-m23?v=5&t=1757559538&s=17575595389e4b53d606406abf5a6e18427f76eb70&r=DO42OX&bzc=2&bzs=313833333736353333383a32363538323236303a31303934383836333a31383333373635333338&bzp=0&bi=418209128&filename=%E8%8B%8F%E6%95%99%E7%89%884%E5%B9%B4%E7%BA%A7%E6%95%B0%E5%AD%A6%E4%B8%8B%E5%86%8C%E3%80%90%E9%AB%98%E6%B8%85%E6%95%99%E6%9D%90%E3%80%91.pdf&x-mf-biz-cid=218978e4-5ab3-44a5-8a1f-ad4eca5150ef-3dab77&auto_redirect=0&ndcp=1&cache_type=1&xmfcid=6a913c1f-20a1-497b-86e3-d2250bef704f9578eae86e8">
+                                 <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 五年级 -->
+                    <div class="file-card" data-type="textbooks" data-stage="junior" data-grade="5" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-book"></i></div>
+                        <h4 class="file-name">苏教版五年级数学上册电子课本</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>13.2 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版五年级数学上册电子课本" data-url="https://123-184-221-27.pd1.cjjd19.com:30443/download-cdn.123295.com/123-170/0387abd3/1811969873-0/0387abd333d3210628b4518c5a3128aa/c-m23?v=5&t=1757559598&s=1757559598b1e50ebf4702b5981203ade7ded3f429&r=AXCD80&bzc=2&bzs=313833333736353333383a32363538323236313a31303332333232353a31383333373635333338&bzp=0&bi=418209128&filename=%E8%8B%8F%E6%95%99%E7%89%885%E5%B9%B4%E7%BA%A7%E6%95%B0%E5%AD%A6%E4%B8%8A%E5%86%8C%E3%80%90%E9%AB%98%E6%B8%85%E6%95%99%E6%9D%90%E3%80%91.pdf&x-mf-biz-cid=3cc36a32-a6f8-4c69-a1d1-de640f1cb238-c4937c&auto_redirect=0&ndcp=1&cache_type=1&xmfcid=a2ff6b21-c09d-40f8-8f84-4f48462bb5239578eae86e8">
+                                 <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="textbooks" data-stage="junior" data-grade="5" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-book"></i></div>
+                        <h4 class="file-name">苏教版五年级数学下册电子课本</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>12.8 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版五年级数学下册电子课本" data-url="https://123-184-221-21.pd1.cjjd19.com:30443/download-cdn.123295.com/123-249/91147efb/1811969873-0/91147efbd1e3a2a5ccb55dbe1e6dd0f9/c-m23?v=5&t=1757559681&s=1757559681ea37f56d6687844771746e7c8a468f3f&r=4XSCEK&bzc=2&bzs=313833333736353333383a32363538323236323a31313737383135393a31383333373635333338&bzp=0&bi=418209128&filename=%E8%8B%8F%E6%95%99%E7%89%885%E5%B9%B4%E7%BA%A7%E6%95%B0%E5%AD%A6%E4%B8%8B%E5%86%8C%E3%80%90%E9%AB%98%E6%B8%85%E6%95%99%E6%9D%90%E3%80%91.pdf&x-mf-biz-cid=775a9b94-c238-4db1-adbc-4dad47bca6a7-3dab77&auto_redirect=0&ndcp=1&cache_type=1&xmfcid=aaa22048-f393-47e9-892e-2a5cbb698dff9478eae86e8">
+                                 <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 六年级 -->
+                    <div class="file-card" data-type="textbooks" data-stage="junior" data-grade="6" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-book"></i></div>
+                        <h4 class="file-name">苏教版六年级数学上册电子课本</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>13.5 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版六年级数学上册电子课本" data-url="https://123-184-221-22.pd1.cjjd19.com:30443/download-cdn.123295.com/123-95/866d19a9/1811969873-0/866d19a99f5a525db012bd084ae8945f/c-m23?v=5&t=1757559731&s=1757559731254e1dcbdbf9025cce18536bfabd1852&r=AUEGXG&bzc=2&bzs=313833333736353333383a32363538323236333a31303338383330323a31383333373635333338&bzp=0&bi=418209128&filename=%E8%8B%8F%E6%95%99%E7%89%886%E5%B9%B4%E7%BA%A7%E6%95%B0%E5%AD%A6%E4%B8%8A%E5%86%8C%E3%80%90%E9%AB%98%E6%B8%85%E6%95%99%E6%9D%90%E3%80%91.pdf&x-mf-biz-cid=13cbf148-8c94-43db-8a1a-09b9299f9ff2-3dab77&auto_redirect=0&ndcp=1&cache_type=1&xmfcid=f32b7daf-4fea-4c4a-89f7-911efd7bca069478eae86e8">
+                                 <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="textbooks" data-stage="junior" data-grade="6" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-book"></i></div>
+                        <h4 class="file-name">苏教版六年级数学下册电子课本</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>12.9 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版六年级数学下册电子课本" data-url="https://123-184-221-20.pd1.cjjd19.com:30443/download-cdn.123295.com/123-330/511fccd1/1811969873-0/511fccd13c432bc8280c16bafbdb0d4a/c-m23?v=5&t=1757559773&s=175755977370bdf1cbde3357c1fe9700d8e13b779b&r=AVSL1L&bzc=2&bzs=313833333736353333383a32363538323236343a31303330333232393a31383333373635333338&bzp=0&bi=418209128&filename=%E8%8B%8F%E6%95%99%E7%89%886%E5%B9%B4%E7%BA%A7%E6%95%B0%E5%AD%A6%E4%B8%8B%E5%86%8C%E3%80%90%E9%AB%98%E6%B8%85%E6%95%99%E6%9D%90%E3%80%91.pdf&x-mf-biz-cid=efc3ad4b-2110-4cf5-9f70-7aa3987801b8-c4937c&auto_redirect=0&ndcp=1&cache_type=1&xmfcid=01e65d59-73e8-490d-9a60-edf96ad6a9149478eae86e8">
+                                 <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 沪科版初中7-9年级 -->
+                    <div class="file-card" data-type="textbooks" data-stage="middle" data-grade="7" data-version="hk">
+                        <div class="file-icon"><i class="fas fa-book"></i></div>
+                        <h4 class="file-name">沪科版七年级数学上册电子课本</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>14.2 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="沪科版七年级数学上册电子课本" data-url="https://123-184-221-25.pd1.cjjd19.com:30443/download-cdn.123295.com/123-892/b2b0b9b2/1818233965-0/b2b0b9b25e311333710b3972654ed37c/c-m62?v=5&t=1757560054&s=1757560054eedaf4529e0e30a74f982b65d9e7fa6b&r=U8F35K&bzc=2&bzs=313833333736353333383a32363538323236363a38353535393534343a31383333373635333338&bzp=0&bi=418209128&filename=%E6%B2%AA%E7%A7%91%E7%89%88%E6%95%B0%E5%AD%A6%E4%B8%83%E5%B9%B4%E7%BA%A7%E4%B8%8A%E5%86%8C.pdf&x-mf-biz-cid=7e1b07c8-dc01-46e2-a875-00789a4d59a9-c4937c&auto_redirect=0&ndcp=1&cache_type=1&xmfcid=645382ba-b3b0-4a53-a2e2-890169442c609478eae86e8">
+                                 <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="textbooks" data-stage="middle" data-grade="7" data-version="huke">
+                        <div class="file-icon"><i class="fas fa-book"></i></div>
+                        <h4 class="file-name">沪科版七年级数学下册电子课本</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>13.8 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="沪科版七年级数学下册电子课本" data-url="https://123-184-221-25.pd1.cjjd19.com:30443/download-cdn.123295.com/123-695/a5f77c49/1780057-0/a5f77c49e58f63fa24335908fe8256b7/c-m70?v=5&t=1757560139&s=1757560139819f7d7d7adf1409eaa91f4864f907fa&r=4ARSPB&bzc=2&bzs=313833333736353333383a32363538323236373a3336373037393439333a31383333373635333338&bzp=0&bi=418209128&filename=%E6%B2%AA%E7%A7%91%E7%89%88%E6%95%B0%E5%AD%A6%E4%B8%83%E5%B9%B4%E7%BA%A7%E4%B8%8B%E5%86%8C.pdf&x-mf-biz-cid=89078d9a-3344-43e1-ae0b-81873928eae2-3dab77&auto_redirect=0&ndcp=1&cache_type=1&xmfcid=5775cb76-4fe1-4510-a6ba-7136726f94e79478eae86e8">
+                                 <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 八年级 -->
+                    <div class="file-card" data-type="textbooks" data-stage="middle" data-grade="8" data-version="huke">
+                        <div class="file-icon"><i class="fas fa-book"></i></div>
+                        <h4 class="file-name">沪科版八年级数学上册电子课本</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>14.5 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="沪科版八年级数学上册电子课本" data-url="https://123-184-221-23.pd1.cjjd19.com:30443/download-cdn.123295.com/123-360/19ea234e/1812957604-0/19ea234ee4d3317980ab2c9c522f2168/c-m25?v=5&t=1757560203&s=1757560203505e23c1b0794ee41114e8084ccd9569&r=WG0PD8&bzc=2&bzs=313833333736353333383a32363538323236383a3135333033373730393a31383333373635333338&bzp=0&bi=418209128&filename=%E6%B2%AA%E7%A7%91%E7%89%88%E6%95%B0%E5%AD%A6%E5%85%AB%E5%B9%B4%E7%BA%A7%E4%B8%8A%E5%86%8C.pdf&x-mf-biz-cid=6ad0f25b-bee0-4922-b5a7-3bdf9f5e6dc8-584000&auto_redirect=0&ndcp=1&cache_type=1&xmfcid=36d7f678-b6e4-4be3-b55b-0bcfc294acb09478eae86e8">
+                                 <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="textbooks" data-stage="middle" data-grade="8" data-version="huke">
+                        <div class="file-icon"><i class="fas fa-book"></i></div>
+                        <h4 class="file-name">沪科版八年级数学下册电子课本</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>14.0 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="沪科版八年级数学下册电子课本" data-url="https://123-184-221-26.pd1.cjjd19.com:30443/download-cdn.123295.com/123-763/b0f8b37d/1836555339-0/b0f8b37de31245bfbe7b5a709506fefb/c-m76?v=5&t=1757560324&s=175756032488fd3f880c1fbab9a923820e07f83c47&r=P4KMTE&bzc=2&bzs=313833333736353333383a32363538323236393a36353136303336343a31383333373635333338&bzp=0&bi=418209128&filename=%E6%B2%AA%E7%A7%91%E7%89%88%E6%95%B0%E5%AD%A6%E5%85%AB%E5%B9%B4%E7%BA%A7%E4%B8%8B%E5%86%8C.pdf&x-mf-biz-cid=1663fad0-c37a-47fc-ba66-b31e70f2b7ce-c4937c&auto_redirect=0&ndcp=1&cache_type=1&xmfcid=14caa7b6-5bf7-4ce7-a34d-092858e666879578eae86e8">
+                                 <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 九年级 -->
+                    <div class="file-card" data-type="textbooks" data-stage="middle" data-grade="9" data-version="huke">
+                        <div class="file-icon"><i class="fas fa-book"></i></div>
+                        <h4 class="file-name">沪科版九年级数学上册电子课本</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>14.3 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="沪科版九年级数学上册电子课本" data-url="https://123-184-221-20.pd1.cjjd19.com:30443/download-cdn.123295.com/123-262/3e500adf/1814010602-0/3e500adf06b37da6a2165f71b7a97106/c-m17?v=5&t=1757560396&s=17575603969edd9efe9c83ce3d1a67b5a10bfc910c&r=BDFYGK&bzc=2&bzs=313833333736353333383a32363538323237303a33323536383934323a31383333373635333338&bzp=0&bi=418209128&filename=%E6%B2%AA%E7%A7%91%E7%89%88%E6%95%B0%E5%AD%A6%E4%B9%9D%E5%B9%B4%E7%BA%A7%E4%B8%8A%E5%86%8C.pdf&x-mf-biz-cid=d8db6952-776c-49af-9108-2da0af41b5ed-c4937c&auto_redirect=0&ndcp=1&cache_type=1&xmfcid=e63a18fd-99cc-43b6-8d44-26df8f8dc42b9578eae86e8">
+                                 <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="textbooks" data-stage="middle" data-grade="9" data-version="huke">
+                        <div class="file-icon"><i class="fas fa-book"></i></div>
+                        <h4 class="file-name">沪科版九年级数学下册电子课本</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>13.9 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="沪科版九年级数学下册电子课本" data-url="https://123-184-221-21.pd1.cjjd19.com:30443/download-cdn.123295.com/123-2/4a1f3b56/1814010602-0/4a1f3b5679413f43d3b43f9687bb8402/c-m17?v=5&t=1757560445&s=1757560445313867a178f855d358de0201d3b21851&r=7W5GXF&bzc=2&bzs=313833333736353333383a32363538323237313a33353938333735343a31383333373635333338&bzp=0&bi=418209128&filename=%E6%B2%AA%E7%A7%91%E7%89%88%E6%95%B0%E5%AD%A6%E4%B9%9D%E5%B9%B4%E7%BA%A7%E4%B8%8B%E5%86%8C.pdf&x-mf-biz-cid=60c26067-0176-473e-887d-d0944b8b9298-3dab77&auto_redirect=0&ndcp=1&cache_type=1&xmfcid=7f6018de-a808-45f0-8f1a-a6fb1a2fd9899578eae86e8">
+                                 <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 人教A版高中 -->
+                    <div class="file-card" data-type="textbooks" data-stage="senior" data-grade="10" data-version="renjiao">
+                        <div class="file-icon"><i class="fas fa-book"></i></div>
+                        <h4 class="file-name">人教A版高一数学必修第一册电子课本</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>15.0 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="人教A版高一数学上册电子课本" data-url="https://123-184-221-24.pd1.cjjd19.com:30443/download-cdn.123295.com/123-701/8097b1fd/1831508944-0/8097b1fdd469f11df0a7fa4466e0e6bd/c-m52?v=5&t=1757561145&s=17575611453f933161e9736580cbd2658db09012be&r=5TADNL&bzc=2&bzs=313833333736353333383a32363538323237343a34323431313633333a31383333373635333338&bzp=0&bi=418209128&filename=%E6%99%AE%E9%80%9A%E9%AB%98%E4%B8%AD%E6%95%99%E7%A7%91%E4%B9%A6%C2%B7%E6%95%B0%E5%AD%A6%EF%BC%88A%E7%89%88%EF%BC%89%E5%BF%85%E4%BF%AE_%E7%AC%AC%E4%B8%80%E5%86%8C.pdf&x-mf-biz-cid=2a458512-c665-42d8-bb72-4bcca9013001-3dab77&auto_redirect=0&ndcp=1&cache_type=1&xmfcid=fbc76d7b-8b63-4b65-ad80-bd0d08039b2a9578eae86e8">
+                                 <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="textbooks" data-stage="senior" data-grade="10" data-version="renjiao">
+                        <div class="file-icon"><i class="fas fa-book"></i></div>
+                        <h4 class="file-name">人教A版高一数学必修第二册电子课本</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>14.8 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="人教A版高一数学下册电子课本" data-url="https://123-184-221-24.pd1.cjjd19.com:30443/download-cdn.123295.com/123-861/32ee7e75/1831508944-0/32ee7e75ba69a40b8aad0c5c67fdef5d/c-m48?v=5&t=1757561205&s=17575612055a6ff9c3baf2366fa7f71e829d06cdc3&r=OD51AL&bzc=2&bzs=313833333736353333383a32363538323237353a32343735373433333a31383333373635333338&bzp=0&bi=418209128&filename=%E6%99%AE%E9%80%9A%E9%AB%98%E4%B8%AD%E6%95%99%E7%A7%91%E4%B9%A6%C2%B7%E6%95%B0%E5%AD%A6%EF%BC%88A%E7%89%88%EF%BC%89%E5%BF%85%E4%BF%AE_%E7%AC%AC%E4%BA%8C%E5%86%8C.pdf&x-mf-biz-cid=3e71529b-ece4-4214-90ec-dfd2139fba91-6eaa77&auto_redirect=0&ndcp=1&cache_type=1&xmfcid=9a3235e2-b449-4f52-b631-b220847dc61a9578eae86e8">
+                                 <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 高二 -->
+                    <div class="file-card" data-type="textbooks" data-stage="senior" data-grade="11" data-version="renjiao">
+                        <div class="file-icon"><i class="fas fa-book"></i></div>
+                        <h4 class="file-name">人教A版高二数学选修第一册电子课本</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>15.2 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="人教A版高二数学上册电子课本" data-url="https://123-184-221-25.pd1.cjjd19.com:30443/download-cdn.123295.com/123-682/f9d13318/1831508944-0/f9d133187730d6d3b66324d0c9318aaa/c-m34?v=5&t=1757561286&s=175756128688400be67b9c792c112cc78c2f122a81&r=CGFLC9&bzc=2&bzs=313833333736353333383a32363538323237363a33303836343535323a31383333373635333338&bzp=0&bi=418209128&filename=%E6%99%AE%E9%80%9A%E9%AB%98%E4%B8%AD%E6%95%99%E7%A7%91%E4%B9%A6%C2%B7%E6%95%B0%E5%AD%A6%EF%BC%88A%E7%89%88%EF%BC%89%E9%80%89%E6%8B%A9%E6%80%A7%E5%BF%85%E4%BF%AE_%E7%AC%AC%E4%B8%80%E5%86%8C.pdf&x-mf-biz-cid=41aec9be-b219-4ee8-a720-563ecea315ac-584000&auto_redirect=0&ndcp=1&cache_type=1&xmfcid=cc8a122e-824f-47bb-bc8f-f37978d91ea19478eae86e8">
+                                 <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="textbooks" data-stage="senior" data-grade="11" data-version="renjiao">
+                        <div class="file-icon"><i class="fas fa-book"></i></div>
+                        <h4 class="file-name">人教A版高二数学选修第二册电子课本</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>14.9 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="人教A版高二数学下册电子课本" data-url="https://123-184-221-21.pd1.cjjd19.com:30443/download-cdn.123295.com/123-736/0042e993/1831508944-0/0042e99383072ee55ca5349ced3242e0/c-m44?v=5&t=1757561403&s=1757561403c61773a89ae5682dc72c948191ed8152&r=CEQOFG&bzc=2&bzs=313833333736353333383a32363538323237373a31393536343835333a31383333373635333338&bzp=0&bi=418209128&filename=%E6%99%AE%E9%80%9A%E9%AB%98%E4%B8%AD%E6%95%99%E7%A7%91%E4%B9%A6%C2%B7%E6%95%B0%E5%AD%A6%EF%BC%88A%E7%89%88%EF%BC%89%E9%80%89%E6%8B%A9%E6%80%A7%E5%BF%85%E4%BF%AE_%E7%AC%AC%E4%BA%8C%E5%86%8C.pdf&x-mf-biz-cid=a6c649a1-cff2-494a-b440-115c72501207-584000&auto_redirect=0&ndcp=1&cache_type=1&xmfcid=bdde3368-c513-4211-9407-cc3af5235d4a9578eae86e8">
+                                 <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="textbooks" data-stage="senior" data-grade="11" data-version="renjiao">
+                        <div class="file-icon"><i class="fas fa-book"></i></div>
+                        <h4 class="file-name">人教A版高二数学选修第三册电子课本</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>15.1 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="人教A版高三数学上册电子课本" data-url="https://123-184-221-22.pd1.cjjd19.com:30443/download-cdn.123295.com/123-902/aacde7ae/1815825239-0/aacde7aeb8ef619f96eea73f62c26b86/c-m52?v=5&t=1757561480&s=17575614807946965d3cfd75d9cb546e4892ec51fc&r=U23PGV&bzc=2&bzs=313833333736353333383a32363538323237383a32343439393930343a31383333373635333338&bzp=0&bi=418209128&filename=%E6%99%AE%E9%80%9A%E9%AB%98%E4%B8%AD%E6%95%99%E7%A7%91%E4%B9%A6%C2%B7%E6%95%B0%E5%AD%A6%EF%BC%88A%E7%89%88%EF%BC%89%E9%80%89%E6%8B%A9%E6%80%A7%E5%BF%85%E4%BF%AE_%E7%AC%AC%E4%B8%89%E5%86%8C.pdf&x-mf-biz-cid=d02b871c-e3e7-4e13-b60e-f74a57d412f1-c4937c&auto_redirect=0&ndcp=1&cache_type=1&xmfcid=32b83f98-e526-49ee-a1a6-cf23e71293eb9478eae86e8">
+                                 <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+
+
+
+                    <!-- 电子教案 -->
+                    <div class="file-card" data-type="lessons" data-stage="junior" data-grade="1" data-version="sujiao">
+                        <div class="file-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <h4 class="file-name">苏教版一年级数学上册教案</h4>
+                        <div class="file-meta">
+                            <span>Word文档</span>
+                            <span>8.7 MB</span>
+                        </div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版一年级数学上册教案" data-url="https://www.123pan.com/s/123457">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 苏教版小学1-6年级 -->
+                    <!-- 一年级 -->
+                    <div class="file-card" data-type="lessons" data-stage="junior" data-grade="1" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-file-alt"></i></div>
+                        <h4 class="file-name">苏教版一年级数学下册电子教案</h4>
+                        <div class="file-meta"><span>Word文档</span><span>8.9 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版一年级数学下册电子教案" data-url="https://www.123pan.com/s/123457">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 二年级 -->
+                    <div class="file-card" data-type="lessons" data-stage="junior" data-grade="2" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-file-alt"></i></div>
+                        <h4 class="file-name">苏教版二年级数学上册电子教案</h4>
+                        <div class="file-meta"><span>Word文档</span><span>9.1 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版二年级数学上册电子教案" data-url="https://www.123pan.com/s/123457">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="lessons" data-stage="junior" data-grade="2" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-file-alt"></i></div>
+                        <h4 class="file-name">苏教版二年级数学下册电子教案</h4>
+                        <div class="file-meta"><span>Word文档</span><span>8.8 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版二年级数学下册电子教案" data-url="https://www.123pan.com/s/123457">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 三年级 -->
+                    <div class="file-card" data-type="lessons" data-stage="junior" data-grade="3" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-file-alt"></i></div>
+                        <h4 class="file-name">苏教版三年级数学上册电子教案</h4>
+                        <div class="file-meta"><span>Word文档</span><span>9.3 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版三年级数学上册电子教案" data-url="https://www.123pan.com/s/123457">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="lessons" data-stage="junior" data-grade="3" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-file-alt"></i></div>
+                        <h4 class="file-name">苏教版三年级数学下册电子教案</h4>
+                        <div class="file-meta"><span>Word文档</span><span>8.6 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版三年级数学下册电子教案" data-url="https://www.123pan.com/s/123457">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 四年级 -->
+                    <div class="file-card" data-type="lessons" data-stage="junior" data-grade="4" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-file-alt"></i></div>
+                        <h4 class="file-name">苏教版四年级数学上册电子教案</h4>
+                        <div class="file-meta"><span>Word文档</span><span>9.2 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版四年级数学上册电子教案" data-url="https://www.123pan.com/s/123457">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="lessons" data-stage="junior" data-grade="4" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-file-alt"></i></div>
+                        <h4 class="file-name">苏教版四年级数学下册电子教案</h4>
+                        <div class="file-meta"><span>Word文档</span><span>8.5 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版四年级数学下册电子教案" data-url="https://www.123pan.com/s/123457">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 五年级 -->
+                    <div class="file-card" data-type="lessons" data-stage="junior" data-grade="5" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-file-alt"></i></div>
+                        <h4 class="file-name">苏教版五年级数学上册电子教案</h4>
+                        <div class="file-meta"><span>Word文档</span><span>9.4 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版五年级数学上册电子教案" data-url="https://www.123pan.com/s/123457">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="lessons" data-stage="junior" data-grade="5" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-file-alt"></i></div>
+                        <h4 class="file-name">苏教版五年级数学下册电子教案</h4>
+                        <div class="file-meta"><span>Word文档</span><span>8.7 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版五年级数学下册电子教案" data-url="https://www.123pan.com/s/123457">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 六年级 -->
+                    <div class="file-card" data-type="lessons" data-stage="junior" data-grade="6" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-file-alt"></i></div>
+                        <h4 class="file-name">苏教版六年级数学上册电子教案</h4>
+                        <div class="file-meta"><span>Word文档</span><span>9.6 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版六年级数学上册电子教案" data-url="https://www.123pan.com/s/123457">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="lessons" data-stage="junior" data-grade="6" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-file-alt"></i></div>
+                        <h4 class="file-name">苏教版六年级数学下册电子教案</h4>
+                        <div class="file-meta"><span>Word文档</span><span>8.9 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版六年级数学下册电子教案" data-url="https://www.123pan.com/s/123457">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 沪科版初中7-9年级 -->
+                    <div class="file-card" data-type="lessons" data-stage="middle" data-grade="7" data-version="huke">
+                        <div class="file-icon"><i class="fas fa-file-alt"></i></div>
+                        <h4 class="file-name">沪科版七年级数学上册电子教案</h4>
+                        <div class="file-meta"><span>Word文档</span><span>10.2 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="沪科版七年级数学上册电子教案" data-url="https://www.123pan.com/s/123457">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="lessons" data-stage="middle" data-grade="7" data-version="huke">
+                        <div class="file-icon"><i class="fas fa-file-alt"></i></div>
+                        <h4 class="file-name">沪科版七年级数学下册电子教案</h4>
+                        <div class="file-meta"><span>Word文档</span><span>9.8 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="沪科版七年级数学下册电子教案" data-url="https://www.123pan.com/s/123457">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 八年级 -->
+                    <div class="file-card" data-type="lessons" data-stage="middle" data-grade="8" data-version="huke">
+                        <div class="file-icon"><i class="fas fa-file-alt"></i></div>
+                        <h4 class="file-name">沪科版八年级数学上册电子教案</h4>
+                        <div class="file-meta"><span>Word文档</span><span>10.5 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="沪科版八年级数学上册电子教案" data-url="https://www.123pan.com/s/123457">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="lessons" data-stage="middle" data-grade="8" data-version="huke">
+                        <div class="file-icon"><i class="fas fa-file-alt"></i></div>
+                        <h4 class="file-name">沪科版八年级数学下册电子教案</h4>
+                        <div class="file-meta"><span>Word文档</span><span>10.0 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="沪科版八年级数学下册电子教案" data-url="https://www.123pan.com/s/123457">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 九年级 -->
+                    <div class="file-card" data-type="lessons" data-stage="middle" data-grade="9" data-version="huke">
+                        <div class="file-icon"><i class="fas fa-file-alt"></i></div>
+                        <h4 class="file-name">沪科版九年级数学上册电子教案</h4>
+                        <div class="file-meta"><span>Word文档</span><span>10.3 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="沪科版九年级数学上册电子教案" data-url="https://www.123pan.com/s/123457">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="lessons" data-stage="middle" data-grade="9" data-version="huke">
+                        <div class="file-icon"><i class="fas fa-file-alt"></i></div>
+                        <h4 class="file-name">沪科版九年级数学下册电子教案</h4>
+                        <div class="file-meta"><span>Word文档</span><span>9.9 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="沪科版九年级数学下册电子教案" data-url="https://www.123pan.com/s/123457">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 人教A版高中 -->
+                    <div class="file-card" data-type="lessons" data-stage="senior" data-grade="10" data-version="renjiao">
+                        <div class="file-icon"><i class="fas fa-file-alt"></i></div>
+                        <h4 class="file-name">人教A版高一数学上册电子教案</h4>
+                        <div class="file-meta"><span>Word文档</span><span>11.0 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="人教A版高一数学上册电子教案" data-url="https://www.123pan.com/s/123457">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="lessons" data-stage="senior" data-grade="10" data-version="renjiao">
+                        <div class="file-icon"><i class="fas fa-file-alt"></i></div>
+                        <h4 class="file-name">人教A版高一数学下册电子教案</h4>
+                        <div class="file-meta"><span>Word文档</span><span>10.8 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="人教A版高一数学下册电子教案" data-url="https://www.123pan.com/s/123457">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 高二 -->
+                    <div class="file-card" data-type="lessons" data-stage="senior" data-grade="11" data-version="renjiao">
+                        <div class="file-icon"><i class="fas fa-file-alt"></i></div>
+                        <h4 class="file-name">人教A版高二数学上册电子教案</h4>
+                        <div class="file-meta"><span>Word文档</span><span>11.2 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="人教A版高二数学上册电子教案" data-url="https://www.123pan.com/s/123457">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="lessons" data-stage="senior" data-grade="11" data-version="renjiao">
+                        <div class="file-icon"><i class="fas fa-file-alt"></i></div>
+                        <h4 class="file-name">人教A版高二数学下册电子教案</h4>
+                        <div class="file-meta"><span>Word文档</span><span>10.9 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="人教A版高二数学下册电子教案" data-url="https://www.123pan.com/s/123457">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 高三 -->
+                    <div class="file-card" data-type="lessons" data-stage="senior" data-grade="12" data-version="renjiao">
+                        <div class="file-icon"><i class="fas fa-file-alt"></i></div>
+                        <h4 class="file-name">人教A版高三数学上册电子教案</h4>
+                        <div class="file-meta"><span>Word文档</span><span>11.1 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="人教A版高三数学上册电子教案" data-url="https://www.123pan.com/s/123457">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="lessons" data-stage="senior" data-grade="12" data-version="renjiao">
+                        <div class="file-icon"><i class="fas fa-file-alt"></i></div>
+                        <h4 class="file-name">人教A版高三数学下册电子教案</h4>
+                        <div class="file-meta"><span>Word文档</span><span>10.7 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="人教A版高三数学下册电子教案" data-url="https://www.123pan.com/s/123457">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+
+                    <!-- 课件PPT -->
+                    <div class="file-card" data-type="ppt" data-stage="junior" data-grade="1" data-version="sujiao">
+                        <div class="file-icon">
+                            <i class="fas fa-file-powerpoint"></i>
+                        </div>
+                        <h4 class="file-name">苏教版一年级数学上册电子课件</h4>
+                        <div class="file-meta">
+                            <span>PPTX文档</span>
+                            <span>24.3 MB</span>
+                        </div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版一年级数学上册电子课件" data-url="https://www.123pan.com/s/123458">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 苏教版小学1-6年级课件 -->
+                    <!-- 一年级下册 -->
+                    <div class="file-card" data-type="ppt" data-stage="junior" data-grade="1" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-file-powerpoint"></i></div>
+                        <h4 class="file-name">苏教版一年级数学下册电子课件</h4>
+                        <div class="file-meta"><span>PPTX文档</span><span>24.5 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版一年级数学下册电子课件" data-url="https://www.123pan.com/s/123458">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 二年级 -->
+                    <div class="file-card" data-type="ppt" data-stage="junior" data-grade="2" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-file-powerpoint"></i></div>
+                        <h4 class="file-name">苏教版二年级数学上册电子课件</h4>
+                        <div class="file-meta"><span>PPTX文档</span><span>24.8 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版二年级数学上册电子课件" data-url="https://www.123pan.com/s/123458">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="ppt" data-stage="junior" data-grade="2" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-file-powerpoint"></i></div>
+                        <h4 class="file-name">苏教版二年级数学下册电子课件</h4>
+                        <div class="file-meta"><span>PPTX文档</span><span>24.2 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版二年级数学下册电子课件" data-url="https://www.123pan.com/s/123458">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 三年级 -->
+                    <div class="file-card" data-type="ppt" data-stage="junior" data-grade="3" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-file-powerpoint"></i></div>
+                        <h4 class="file-name">苏教版三年级数学上册电子课件</h4>
+                        <div class="file-meta"><span>PPTX文档</span><span>25.0 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版三年级数学上册电子课件" data-url="https://www.123pan.com/s/123458">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="ppt" data-stage="junior" data-grade="3" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-file-powerpoint"></i></div>
+                        <h4 class="file-name">苏教版三年级数学下册电子课件</h4>
+                        <div class="file-meta"><span>PPTX文档</span><span>23.9 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版三年级数学下册电子课件" data-url="https://www.123pan.com/s/123458">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 四年级 -->
+                    <div class="file-card" data-type="ppt" data-stage="junior" data-grade="4" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-file-powerpoint"></i></div>
+                        <h4 class="file-name">苏教版四年级数学上册电子课件</h4>
+                        <div class="file-meta"><span>PPTX文档</span><span>24.7 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版四年级数学上册电子课件" data-url="https://www.123pan.com/s/123458">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="ppt" data-stage="junior" data-grade="4" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-file-powerpoint"></i></div>
+                        <h4 class="file-name">苏教版四年级数学下册电子课件</h4>
+                        <div class="file-meta"><span>PPTX文档</span><span>24.1 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版四年级数学下册电子课件" data-url="https://www.123pan.com/s/123458">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 五年级 -->
+                    <div class="file-card" data-type="ppt" data-stage="junior" data-grade="5" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-file-powerpoint"></i></div>
+                        <h4 class="file-name">苏教版五年级数学上册电子课件</h4>
+                        <div class="file-meta"><span>PPTX文档</span><span>25.2 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版五年级数学上册电子课件" data-url="https://www.123pan.com/s/123458">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="ppt" data-stage="junior" data-grade="5" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-file-powerpoint"></i></div>
+                        <h4 class="file-name">苏教版五年级数学下册电子课件</h4>
+                        <div class="file-meta"><span>PPTX文档</span><span>24.4 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版五年级数学下册电子课件" data-url="https://www.123pan.com/s/123458">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 六年级 -->
+                    <div class="file-card" data-type="ppt" data-stage="junior" data-grade="6" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-file-powerpoint"></i></div>
+                        <h4 class="file-name">苏教版六年级数学上册电子课件</h4>
+                        <div class="file-meta"><span>PPTX文档</span><span>25.5 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版六年级数学上册电子课件" data-url="https://www.123pan.com/s/123458">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="ppt" data-stage="junior" data-grade="6" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-file-powerpoint"></i></div>
+                        <h4 class="file-name">苏教版六年级数学下册电子课件</h4>
+                        <div class="file-meta"><span>PPTX文档</span><span>24.8 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版六年级数学下册电子课件" data-url="https://www.123pan.com/s/123458">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 沪科版初中7-9年级课件 -->
+                    <div class="file-card" data-type="ppt" data-stage="middle" data-grade="7" data-version="huke">
+                        <div class="file-icon"><i class="fas fa-file-powerpoint"></i></div>
+                        <h4 class="file-name">沪科版七年级数学上册电子课件</h4>
+                        <div class="file-meta"><span>PPTX文档</span><span>26.0 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="沪科版七年级数学上册电子课件" data-url="https://www.123pan.com/s/123458">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="ppt" data-stage="middle" data-grade="7" data-version="huke">
+                        <div class="file-icon"><i class="fas fa-file-powerpoint"></i></div>
+                        <h4 class="file-name">沪科版七年级数学下册电子课件</h4>
+                        <div class="file-meta"><span>PPTX文档</span><span>25.3 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="沪科版七年级数学下册电子课件" data-url="https://www.123pan.com/s/123458">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 八年级 -->
+                    <div class="file-card" data-type="ppt" data-stage="middle" data-grade="8" data-version="huke">
+                        <div class="file-icon"><i class="fas fa-file-powerpoint"></i></div>
+                        <h4 class="file-name">沪科版八年级数学上册电子课件</h4>
+                        <div class="file-meta"><span>PPTX文档</span><span>26.2 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="沪科版八年级数学上册电子课件" data-url="https://www.123pan.com/s/123458">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="ppt" data-stage="middle" data-grade="8" data-version="huke">
+                        <div class="file-icon"><i class="fas fa-file-powerpoint"></i></div>
+                        <h4 class="file-name">沪科版八年级数学下册电子课件</h4>
+                        <div class="file-meta"><span>PPTX文档</span><span>25.8 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="沪科版八年级数学下册电子课件" data-url="https://www.123pan.com/s/123458">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 九年级 -->
+                    <div class="file-card" data-type="ppt" data-stage="middle" data-grade="9" data-version="huke">
+                        <div class="file-icon"><i class="fas fa-file-powerpoint"></i></div>
+                        <h4 class="file-name">沪科版九年级数学上册电子课件</h4>
+                        <div class="file-meta"><span>PPTX文档</span><span>26.5 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="沪科版九年级数学上册电子课件" data-url="https://www.123pan.com/s/123458">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="ppt" data-stage="middle" data-grade="9" data-version="huke">
+                        <div class="file-icon"><i class="fas fa-file-powerpoint"></i></div>
+                        <h4 class="file-name">沪科版九年级数学下册电子课件</h4>
+                        <div class="file-meta"><span>PPTX文档</span><span>25.7 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="沪科版九年级数学下册电子课件" data-url="https://www.123pan.com/s/123458">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 人教A版高中课件 -->
+                    <div class="file-card" data-type="ppt" data-stage="senior" data-grade="10" data-version="renjiao">
+                        <div class="file-icon"><i class="fas fa-file-powerpoint"></i></div>
+                        <h4 class="file-name">人教A版高一数学上册电子课件</h4>
+                        <div class="file-meta"><span>PPTX文档</span><span>27.0 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="人教A版高一数学上册电子课件" data-url="https://www.123pan.com/s/123458">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="ppt" data-stage="senior" data-grade="10" data-version="renjiao">
+                        <div class="file-icon"><i class="fas fa-file-powerpoint"></i></div>
+                        <h4 class="file-name">人教A版高一数学下册电子课件</h4>
+                        <div class="file-meta"><span>PPTX文档</span><span>26.8 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="人教A版高一数学下册电子课件" data-url="https://www.123pan.com/s/123458">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 高二 -->
+                    <div class="file-card" data-type="ppt" data-stage="senior" data-grade="11" data-version="renjiao">
+                        <div class="file-icon"><i class="fas fa-file-powerpoint"></i></div>
+                        <h4 class="file-name">人教A版高二数学上册电子课件</h4>
+                        <div class="file-meta"><span>PPTX文档</span><span>27.2 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="人教A版高二数学上册电子课件" data-url="https://www.123pan.com/s/123458">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="ppt" data-stage="senior" data-grade="11" data-version="renjiao">
+                        <div class="file-icon"><i class="fas fa-file-powerpoint"></i></div>
+                        <h4 class="file-name">人教A版高二数学下册电子课件</h4>
+                        <div class="file-meta"><span>PPTX文档</span><span>26.9 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="人教A版高二数学下册电子课件" data-url="https://www.123pan.com/s/123458">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 高三 -->
+                    <div class="file-card" data-type="ppt" data-stage="senior" data-grade="12" data-version="renjiao">
+                        <div class="file-icon"><i class="fas fa-file-powerpoint"></i></div>
+                        <h4 class="file-name">人教A版高三数学上册电子课件</h4>
+                        <div class="file-meta"><span>PPTX文档</span><span>27.3 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="人教A版高三数学上册电子课件" data-url="https://www.123pan.com/s/123458">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="ppt" data-stage="senior" data-grade="12" data-version="renjiao">
+                        <div class="file-icon"><i class="fas fa-file-powerpoint"></i></div>
+                        <h4 class="file-name">人教A版高三数学下册电子课件</h4>
+                        <div class="file-meta"><span>PPTX文档</span><span>26.7 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="人教A版高三数学下册电子课件" data-url="https://www.123pan.com/s/123458">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 随堂练习 -->
+                    <div class="file-card" data-type="exercises" data-stage="junior" data-grade="1" data-version="sujiao">
+                        <div class="file-icon">
+                            <i class="fas fa-pencil-alt"></i>
+                        </div>
+                        <h4 class="file-name">苏教版一年级数学上册随堂练习</h4>
+                        <div class="file-meta">
+                            <span>PDF文档</span>
+                            <span>15.2 MB</span>
+                        </div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版一年级数学上册随堂练习" data-url="https://www.123pan/s/123459">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 苏教版小学1-6年级随堂练习 -->
+                    <!-- 一年级下册 -->
+                    <div class="file-card" data-type="exercises" data-stage="junior" data-grade="1" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-pencil-alt"></i></div>
+                        <h4 class="file-name">苏教版一年级数学下册随堂练习</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>15.3 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版一年级数学下册随堂练习" data-url="https://www.123pan.com/s/123459">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 二年级 -->
+                    <div class="file-card" data-type="exercises" data-stage="junior" data-grade="2" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-pencil-alt"></i></div>
+                        <h4 class="file-name">苏教版二年级数学上册随堂练习</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>15.4 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版二年级数学上册随堂练习" data-url="https://www.123pan.com/s/123459">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="exercises" data-stage="junior" data-grade="2" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-pencil-alt"></i></div>
+                        <h4 class="file-name">苏教版二年级数学下册随堂练习</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>15.5 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版二年级数学下册随堂练习" data-url="https://www.123pan.com/s/123459">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 三年级 -->
+                    <div class="file-card" data-type="exercises" data-stage="junior" data-grade="3" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-pencil-alt"></i></div>
+                        <h4 class="file-name">苏教版三年级数学上册随堂练习</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>15.6 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版三年级数学上册随堂练习" data-url="https://www.123pan.com/s/123459">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="exercises" data-stage="junior" data-grade="3" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-pencil-alt"></i></div>
+                        <h4 class="file-name">苏教版三年级数学下册随堂练习</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>15.7 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版三年级数学下册随堂练习" data-url="https://www.123pan.com/s/123459">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 四年级 -->
+                    <div class="file-card" data-type="exercises" data-stage="junior" data-grade="4" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-pencil-alt"></i></div>
+                        <h4 class="file-name">苏教版四年级数学上册随堂练习</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>15.8 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版四年级数学上册随堂练习" data-url="https://www.123pan.com/s/123459">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="exercises" data-stage="junior" data-grade="4" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-pencil-alt"></i></div>
+                        <h4 class="file-name">苏教版四年级数学下册随堂练习</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>15.9 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版四年级数学下册随堂练习" data-url="https://www.123pan.com/s/123459">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 五年级 -->
+                    <div class="file-card" data-type="exercises" data-stage="junior" data-grade="5" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-pencil-alt"></i></div>
+                        <h4 class="file-name">苏教版五年级数学上册随堂练习</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>16.0 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版五年级数学上册随堂练习" data-url="https://www.123pan.com/s/123459">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="exercises" data-stage="junior" data-grade="5" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-pencil-alt"></i></div>
+                        <h4 class="file-name">苏教版五年级数学下册随堂练习</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>16.1 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版五年级数学下册随堂练习" data-url="https://www.123pan.com/s/123459">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 六年级 -->
+                    <div class="file-card" data-type="exercises" data-stage="junior" data-grade="6" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-pencil-alt"></i></div>
+                        <h4 class="file-name">苏教版六年级数学上册随堂练习</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>16.2 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版六年级数学上册随堂练习" data-url="https://www.123pan.com/s/123459">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="exercises" data-stage="junior" data-grade="6" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-pencil-alt"></i></div>
+                        <h4 class="file-name">苏教版六年级数学下册随堂练习</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>16.3 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版六年级数学下册随堂练习" data-url="https://www.123pan.com/s/123459">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 沪科版初中7-9年级随堂练习 -->
+                    <div class="file-card" data-type="exercises" data-stage="middle" data-grade="7" data-version="huke">
+                        <div class="file-icon"><i class="fas fa-pencil-alt"></i></div>
+                        <h4 class="file-name">沪科版七年级数学上册随堂练习</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>16.4 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="沪科版七年级数学上册随堂练习" data-url="https://www.123pan.com/s/123459">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="exercises" data-stage="middle" data-grade="7" data-version="huke">
+                        <div class="file-icon"><i class="fas fa-pencil-alt"></i></div>
+                        <h4 class="file-name">沪科版七年级数学下册随堂练习</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>16.5 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="沪科版七年级数学下册随堂练习" data-url="https://www.123pan.com/s/123459">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 八年级 -->
+                    <div class="file-card" data-type="exercises" data-stage="middle" data-grade="8" data-version="huke">
+                        <div class="file-icon"><i class="fas fa-pencil-alt"></i></div>
+                        <h4 class="file-name">沪科版八年级数学上册随堂练习</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>16.6 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="沪科版八年级数学上册随堂练习" data-url="https://www.123pan.com/s/123459">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="exercises" data-stage="middle" data-grade="8" data-version="huke">
+                        <div class="file-icon"><i class="fas fa-pencil-alt"></i></div>
+                        <h4 class="file-name">沪科版八年级数学下册随堂练习</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>16.7 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="沪科版八年级数学下册随堂练习" data-url="https://www.123pan.com/s/123459">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 九年级 -->
+                    <div class="file-card" data-type="exercises" data-stage="middle" data-grade="9" data-version="huke">
+                        <div class="file-icon"><i class="fas fa-pencil-alt"></i></div>
+                        <h4 class="file-name">沪科版九年级数学上册随堂练习</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>16.8 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="沪科版九年级数学上册随堂练习" data-url="https://www.123pan.com/s/123459">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="exercises" data-stage="middle" data-grade="9" data-version="huke">
+                        <div class="file-icon"><i class="fas fa-pencil-alt"></i></div>
+                        <h4 class="file-name">沪科版九年级数学下册随堂练习</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>16.9 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="沪科版九年级数学下册随堂练习" data-url="https://www.123pan.com/s/123459">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 人教A版高中随堂练习 -->
+                    <div class="file-card" data-type="exercises" data-stage="senior" data-grade="10" data-version="renjiao">
+                        <div class="file-icon"><i class="fas fa-pencil-alt"></i></div>
+                        <h4 class="file-name">人教A版高一数学上册随堂练习</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>17.0 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="人教A版高一数学上册随堂练习" data-url="https://www.123pan.com/s/123459">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="exercises" data-stage="senior" data-grade="10" data-version="renjiao">
+                        <div class="file-icon"><i class="fas fa-pencil-alt"></i></div>
+                        <h4 class="file-name">人教A版高一数学下册随堂练习</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>17.1 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="人教A版高一数学下册随堂练习" data-url="https://www.123pan.com/s/123459">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 高二 -->
+                    <div class="file-card" data-type="exercises" data-stage="senior" data-grade="11" data-version="renjiao">
+                        <div class="file-icon"><i class="fas fa-pencil-alt"></i></div>
+                        <h4 class="file-name">人教A版高二数学上册随堂练习</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>17.2 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="人教A版高二数学上册随堂练习" data-url="https://www.123pan.com/s/123459">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="exercises" data-stage="senior" data-grade="11" data-version="renjiao">
+                        <div class="file-icon"><i class="fas fa-pencil-alt"></i></div>
+                        <h4 class="file-name">人教A版高二数学下册随堂练习</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>17.3 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="人教A版高二数学下册随堂练习" data-url="https://www.123pan.com/s/123459">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 高三 -->
+                    <div class="file-card" data-type="exercises" data-stage="senior" data-grade="12" data-version="renjiao">
+                        <div class="file-icon"><i class="fas fa-pencil-alt"></i></div>
+                        <h4 class="file-name">人教A版高三数学上册随堂练习</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>17.4 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="人教A版高三数学上册随堂练习" data-url="https://www.123pan.com/s/123459">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="exercises" data-stage="senior" data-grade="12" data-version="renjiao">
+                        <div class="file-icon"><i class="fas fa-pencil-alt"></i></div>
+                        <h4 class="file-name">人教A版高三数学下册随堂练习</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>17.5 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="人教A版高三数学下册随堂练习" data-url="https://www.123pan.com/s/123459">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+
+                    <!-- 单元测试 -->
+                    <div class="file-card" data-type="tests" data-stage="junior" data-grade="1" data-version="sujiao">
+                        <div class="file-icon">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <h4 class="file-name">苏教版数学一年级上册单元测试卷</h4>
+                        <div class="file-meta">
+                            <span>Word文档</span>
+                            <span>6.5 MB</span>
+                        </div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版数学一年级上册单元测试卷" data-url="https://www.123pan.com/s/123464">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 苏教版小学1-6年级单元测试卷 -->
+                    <!-- 一年级下册 -->
+                    <div class="file-card" data-type="tests" data-stage="junior" data-grade="1" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-clipboard-list"></i></div>
+                        <h4 class="file-name">苏教版数学一年级下册单元测试卷</h4>
+                        <div class="file-meta"><span>Word文档</span><span>6.6 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版数学一年级下册单元测试卷" data-url="https://www.123pan.com/s/123465">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 二年级 -->
+                    <div class="file-card" data-type="tests" data-stage="junior" data-grade="2" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-clipboard-list"></i></div>
+                        <h4 class="file-name">苏教版数学二年级上册单元测试卷</h4>
+                        <div class="file-meta"><span>Word文档</span><span>6.7 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版数学二年级上册单元测试卷" data-url="https://www.123pan.com/s/123466">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="tests" data-stage="junior" data-grade="2" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-clipboard-list"></i></div>
+                        <h4 class="file-name">苏教版数学二年级下册单元测试卷</h4>
+                        <div class="file-meta"><span>Word文档</span><span>6.8 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版数学二年级下册单元测试卷" data-url="https://www.123pan.com/s/123467">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 三年级 -->
+                    <div class="file-card" data-type="tests" data-stage="junior" data-grade="3" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-clipboard-list"></i></div>
+                        <h4 class="file-name">苏教版数学三年级上册单元测试卷</h4>
+                        <div class="file-meta"><span>Word文档</span><span>6.9 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版数学三年级上册单元测试卷" data-url="https://www.123pan.com/s/123468">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="tests" data-stage="junior" data-grade="3" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-clipboard-list"></i></div>
+                        <h4 class="file-name">苏教版数学三年级下册单元测试卷</h4>
+                        <div class="file-meta"><span>Word文档</span><span>7.0 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版数学三年级下册单元测试卷" data-url="https://www.123pan.com/s/123469">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 四年级 -->
+                    <div class="file-card" data-type="tests" data-stage="junior" data-grade="4" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-clipboard-list"></i></div>
+                        <h4 class="file-name">苏教版数学四年级上册单元测试卷</h4>
+                        <div class="file-meta"><span>Word文档</span><span>7.1 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版数学四年级上册单元测试卷" data-url="https://www.123pan.com/s/123470">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="tests" data-stage="junior" data-grade="4" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-clipboard-list"></i></div>
+                        <h4 class="file-name">苏教版数学四年级下册单元测试卷</h4>
+                        <div class="file-meta"><span>Word文档</span><span>7.2 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版数学四年级下册单元测试卷" data-url="https://www.123pan.com/s/123471">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 五年级 -->
+                    <div class="file-card" data-type="tests" data-stage="junior" data-grade="5" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-clipboard-list"></i></div>
+                        <h4 class="file-name">苏教版数学五年级上册单元测试卷</h4>
+                        <div class="file-meta"><span>Word文档</span><span>7.3 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版数学五年级上册单元测试卷" data-url="https://www.123pan.com/s/123472">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="tests" data-stage="junior" data-grade="5" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-clipboard-list"></i></div>
+                        <h4 class="file-name">苏教版数学五年级下册单元测试卷</h4>
+                        <div class="file-meta"><span>Word文档</span><span>7.4 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版数学五年级下册单元测试卷" data-url="https://www.123pan.com/s/123473">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 六年级 -->
+                    <div class="file-card" data-type="tests" data-stage="junior" data-grade="6" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-clipboard-list"></i></div>
+                        <h4 class="file-name">苏教版数学六年级上册单元测试卷</h4>
+                        <div class="file-meta"><span>Word文档</span><span>7.5 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版数学六年级上册单元测试卷" data-url="https://www.123pan.com/s/123474">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="tests" data-stage="junior" data-grade="6" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-clipboard-list"></i></div>
+                        <h4 class="file-name">苏教版数学六年级下册单元测试卷</h4>
+                        <div class="file-meta"><span>Word文档</span><span>7.6 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版数学六年级下册单元测试卷" data-url="https://www.123pan.com/s/123475">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 沪科版初中7-9年级单元测试卷 -->
+                    <div class="file-card" data-type="tests" data-stage="middle" data-grade="7" data-version="huke">
+                        <div class="file-icon"><i class="fas fa-clipboard-list"></i></div>
+                        <h4 class="file-name">沪科版数学七年级上册单元测试卷</h4>
+                        <div class="file-meta"><span>Word文档</span><span>7.7 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="沪科版数学七年级上册单元测试卷" data-url="https://www.123pan.com/s/123476">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="tests" data-stage="middle" data-grade="7" data-version="huke">
+                        <div class="file-icon"><i class="fas fa-clipboard-list"></i></div>
+                        <h4 class="file-name">沪科版数学七年级下册单元测试卷</h4>
+                        <div class="file-meta"><span>Word文档</span><span>7.8 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="沪科版数学七年级下册单元测试卷" data-url="https://www.123pan.com/s/123477">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 八年级 -->
+                    <div class="file-card" data-type="tests" data-stage="middle" data-grade="8" data-version="huke">
+                        <div class="file-icon"><i class="fas fa-clipboard-list"></i></div>
+                        <h4 class="file-name">沪科版数学八年级上册单元测试卷</h4>
+                        <div class="file-meta"><span>Word文档</span><span>7.9 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="沪科版数学八年级上册单元测试卷" data-url="https://www.123pan.com/s/123478">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="tests" data-stage="middle" data-grade="8" data-version="huke">
+                        <div class="file-icon"><i class="fas fa-clipboard-list"></i></div>
+                        <h4 class="file-name">沪科版数学八年级下册单元测试卷</h4>
+                        <div class="file-meta"><span>Word文档</span><span>8.0 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="沪科版数学八年级下册单元测试卷" data-url="https://www.123pan.com/s/123479">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 九年级 -->
+                    <div class="file-card" data-type="tests" data-stage="middle" data-grade="9" data-version="huke">
+                        <div class="file-icon"><i class="fas fa-clipboard-list"></i></div>
+                        <h4 class="file-name">沪科版数学九年级上册单元测试卷</h4>
+                        <div class="file-meta"><span>Word文档</span><span>8.1 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="沪科版数学九年级上册单元测试卷" data-url="https://www.123pan.com/s/123480">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="tests" data-stage="middle" data-grade="9" data-version="huke">
+                        <div class="file-icon"><i class="fas fa-clipboard-list"></i></div>
+                        <h4 class="file-name">沪科版数学九年级下册单元测试卷</h4>
+                        <div class="file-meta"><span>Word文档</span><span>8.2 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="沪科版数学九年级下册单元测试卷" data-url="https://www.123pan.com/s/123481">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 人教A版高中单元测试卷 -->
+                    <div class="file-card" data-type="tests" data-stage="senior" data-grade="10" data-version="renjiao">
+                        <div class="file-icon"><i class="fas fa-clipboard-list"></i></div>
+                        <h4 class="file-name">人教A版数学高一上册单元测试卷</h4>
+                        <div class="file-meta"><span>Word文档</span><span>8.3 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="人教A版数学高一上册单元测试卷" data-url="https://www.123pan.com/s/123482">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="tests" data-stage="senior" data-grade="10" data-version="renjiao">
+                        <div class="file-icon"><i class="fas fa-clipboard-list"></i></div>
+                        <h4 class="file-name">人教A版数学高一下册单元测试卷</h4>
+                        <div class="file-meta"><span>Word文档</span><span>8.4 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="人教A版数学高一下册单元测试卷" data-url="https://www.123pan.com/s/123483">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 高二 -->
+                    <div class="file-card" data-type="tests" data-stage="senior" data-grade="11" data-version="renjiao">
+                        <div class="file-icon"><i class="fas fa-clipboard-list"></i></div>
+                        <h4 class="file-name">人教A版数学高二上册单元测试卷</h4>
+                        <div class="file-meta"><span>Word文档</span><span>8.5 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="人教A版数学高二上册单元测试卷" data-url="https://www.123pan.com/s/123484">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="tests" data-stage="senior" data-grade="11" data-version="renjiao">
+                        <div class="file-icon"><i class="fas fa-clipboard-list"></i></div>
+                        <h4 class="file-name">人教A版数学高二下册单元测试卷</h4>
+                        <div class="file-meta"><span>Word文档</span><span>8.6 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="人教A版数学高二下册单元测试卷" data-url="https://www.123pan.com/s/123485">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 高三 -->
+                    <div class="file-card" data-type="tests" data-stage="senior" data-grade="12" data-version="renjiao">
+                        <div class="file-icon"><i class="fas fa-clipboard-list"></i></div>
+                        <h4 class="file-name">人教A版数学高三上册单元测试卷</h4>
+                        <div class="file-meta"><span>Word文档</span><span>8.7 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="人教A版数学高三上册单元测试卷" data-url="https://www.123pan.com/s/123486">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="tests" data-stage="senior" data-grade="12" data-version="renjiao">
+                        <div class="file-icon"><i class="fas fa-clipboard-list"></i></div>
+                        <h4 class="file-name">人教A版数学高三下册单元测试卷</h4>
+                        <div class="file-meta"><span>Word文档</span><span>8.8 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="人教A版数学高三下册单元测试卷" data-url="https://www.123pan.com/s/123487">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 电子试卷 -->
+                    <div class="file-card" data-type="exams" data-stage="junior" data-grade="1" data-version="sujiao">
+                        <div class="file-icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <h4 class="file-name">苏教版数学一年级上册试卷</h4>
+                        <div class="file-meta">
+                            <span>PDF文档</span>
+                            <span>7.3 MB</span>
+                        </div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版数学一年级上册试卷" data-url="https://www.123pan.com/s/123465">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 苏教版小学1-6年级数学试卷 -->
+                    <!-- 一年级下册 -->
+                    <div class="file-card" data-type="exams" data-stage="junior" data-grade="1" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-file-pdf"></i></div>
+                        <h4 class="file-name">苏教版数学一年级下册试卷</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>7.4 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版数学一年级下册试卷" data-url="https://www.123pan.com/s/123466">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 二年级 -->
+                    <div class="file-card" data-type="exams" data-stage="junior" data-grade="2" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-file-pdf"></i></div>
+                        <h4 class="file-name">苏教版数学二年级上册试卷</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>7.5 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版数学二年级上册试卷" data-url="https://www.123pan.com/s/123467">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="exams" data-stage="junior" data-grade="2" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-file-pdf"></i></div>
+                        <h4 class="file-name">苏教版数学二年级下册试卷</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>7.6 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版数学二年级下册试卷" data-url="https://www.123pan.com/s/123468">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 三年级 -->
+                    <div class="file-card" data-type="exams" data-stage="junior" data-grade="3" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-file-pdf"></i></div>
+                        <h4 class="file-name">苏教版数学三年级上册试卷</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>7.7 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版数学三年级上册试卷" data-url="https://www.123pan.com/s/123469">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="exams" data-stage="junior" data-grade="3" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-file-pdf"></i></div>
+                        <h4 class="file-name">苏教版数学三年级下册试卷</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>7.8 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版数学三年级下册试卷" data-url="https://www.123pan.com/s/123470">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- 四年级 -->
+                    <div class="file-card" data-type="exams" data-stage="junior" data-grade="4" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-file-pdf"></i></div>
+                        <h4 class="file-name">苏教版数学四年级上册试卷</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>7.7 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版数学四年级上册试卷" data-url="https://www.123pan.com/s/123469">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="exams" data-stage="junior" data-grade="4" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-file-pdf"></i></div>
+                        <h4 class="file-name">苏教版数学四年级下册试卷</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>7.8 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版数学四年级下册试卷" data-url="https://www.123pan.com/s/123470">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+                    <!-- 五年级 -->
+                    <div class="file-card" data-type="exams" data-stage="junior" data-grade="5" data-version="sujiao">
+                        <div class="file-icon"><i class="fas fa-file-pdf"></i></div>
+                        <h4 class="file-name">苏教版数学五年级上册试卷</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>7.7 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="苏教版数学五年级上册试卷" data-url="https://www.123pan.com/s/123469">
+                                <i class="fas fa-download"></i> 下载
+                                </button>
+                                <div class="action-btn"><i class="fas fa-eye"></i></div>
+                            </div>
+                        </div>
+
+                        <div class="file-card" data-type="exams" data-stage="junior" data-grade="5" data-version="sujiao">
+                            <div class="file-icon"><i class="fas fa-file-pdf"></i></div>
+                            <h4 class="file-name">苏教版数学五年级下册试卷</h4>
+                            <div class="file-meta"><span>PDF文档</span><span>7.8 MB</span></div>
+                            <div class="file-actions">
+                                <button class="download-btn" data-file="苏教版数学五年级下册试卷" data-url="https://www.123pan.com/s/123470">
+                                    <i class="fas fa-download"></i> 下载
+                                </button>
+                                <div class="action-btn"><i class="fas fa-eye"></i></div>
+                            </div>
+                        </div>
+                        <!-- 六年级 -->
+                        <div class="file-card" data-type="exams" data-stage="junior" data-grade="6" data-version="sujiao">
+                            <div class="file-icon"><i class="fas fa-file-pdf"></i></div>
+                            <h4 class="file-name">苏教版数学六年级上册试卷</h4>
+                            <div class="file-meta"><span>PDF文档</span><span>7.7 MB</span></div>
+                            <div class="file-actions">
+                                <button class="download-btn" data-file="苏教版数学六年级上册试卷" data-url="https://www.123pan.com/s/123469">
+                                    <i class="fas fa-download"></i> 下载
+                                </button>
+                                <div class="action-btn"><i class="fas fa-eye"></i></div>
+                            </div>
+                        </div>
+                        <div class="file-card" data-type="exams" data-stage="junior" data-grade="6" data-version="sujiao">
+                            <div class="file-icon"><i class="fas fa-file-pdf"></i></div>
+                            <h4 class="file-name">苏教版数学六年级下册试卷</h4>
+                            <div class="file-meta"><span>PDF文档</span><span>7.8 MB</span></div>
+                            <div class="file-actions">
+                                <button class="download-btn" data-file="苏教版数学六年级下册试卷" data-url="https://www.123pan.com/s/123470">
+                                    <i class="fas fa-download"></i> 下载
+                                </button>
+                                <div class="action-btn"><i class="fas fa-eye"></i></div>
+                            </div>
+                        </div>
+
+
+                    <!-- 沪科版初中7-9年级数学试卷 -->
+                    <div class="file-card" data-type="exams" data-stage="middle" data-grade="7" data-version="huke">
+                        <div class="file-icon"><i class="fas fa-file-pdf"></i></div>
+                        <h4 class="file-name">沪科版数学七年级上册试卷</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>7.9 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="沪科版数学七年级上册试卷" data-url="https://www.123pan.com/s/123471">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="exams" data-stage="middle" data-grade="7" data-version="huke">
+                        <div class="file-icon"><i class="fas fa-file-pdf"></i></div>
+                        <h4 class="file-name">沪科版数学七年级下册试卷</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>8.0 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="沪科版数学七年级下册试卷" data-url="https://www.123pan.com/s/123472">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+                    <div class="file-card" data-type="exams" data-stage="middle" data-grade="8" data-version="huke">
+                        <div class="file-icon"><i class="fas fa-file-pdf"></i></div>
+                        <h4 class="file-name">沪科版数学八年级上册试卷</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>8.0 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="沪科版数学八年级上册试卷" data-url="https://www.123pan.com/s/123472">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+                    <div class="file-card" data-type="exams" data-stage="middle" data-grade="8" data-version="huke">
+                        <div class="file-icon"><i class="fas fa-file-pdf"></i></div>
+                        <h4 class="file-name">沪科版数学八年级下册试卷</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>8.0 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="沪科版数学八年级下册试卷" data-url="https://www.123pan.com/s/123472">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+                    <div class="file-card" data-type="exams" data-stage="middle" data-grade="9" data-version="huke">
+                        <div class="file-icon"><i class="fas fa-file-pdf"></i></div>
+                        <h4 class="file-name">沪科版数学九年级上册试卷</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>8.0 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="沪科版数学九年级上册试卷" data-url="https://www.123pan.com/s/123472">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+                    <div class="file-card" data-type="exams" data-stage="middle" data-grade="9" data-version="huke">
+                        <div class="file-icon"><i class="fas fa-file-pdf"></i></div>
+                        <h4 class="file-name">沪科版数学九年级下册试卷</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>8.0 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="沪科版数学九年级下册试卷" data-url="https://www.123pan.com/s/123472">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+
+                    <!-- 人教A版高中数学试卷 -->
+                    <div class="file-card" data-type="exams" data-stage="senior" data-grade="10" data-version="renjiao">
+                        <div class="file-icon"><i class="fas fa-file-pdf"></i></div>
+                        <h4 class="file-name">人教A版数学高一上册试卷</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>8.1 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="人教A版数学高一上册试卷" data-url="https://www.123pan.com/s/123473">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="exams" data-stage="senior" data-grade="10" data-version="renjiao">
+                        <div class="file-icon"><i class="fas fa-file-pdf"></i></div>
+                        <h4 class="file-name">人教A版数学高一下册试卷</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>8.2 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="人教A版数学高一下册试卷" data-url="https://www.123pan.com/s/123474">
+                                <i class="fas fa-download"></i> 下载
+                            </button>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                        </div>
+                    </div>
+                    <div class="file-card" data-type="exams" data-stage="senior" data-grade="11" data-version="renjiao">
+                        <div class="file-icon"><i class="fas fa-file-pdf"></i></div>
+                        <h4 class="file-name">人教A版数学高二上册试卷</h4>
+                        <div class="file-meta"><span>PDF文档</span><span>8.0 MB</span></div>
+                        <div class="file-actions">
+                            <button class="download-btn" data-file="人教A版数学高二上册试卷" data-url="https://www.123pan.com/s/123475">
+                                <i class="fas fa-download"></i> 下载
+                                </button>
+                                <div class="action-btn"><i class="fas fa-eye"></i></div>
+                            </div>
+                        </div>
+                        <div class="file-card" data-type="exams" data-stage="senior" data-grade="11" data-version="renjiao">
+                            <div class="file-icon"><i class="fas fa-file-pdf"></i></div>
+                            <h4 class="file-name">人教A版数学高二下册试卷</h4>
+                            <div class="file-meta"><span>PDF文档</span><span>8.0 MB</span></div>
+                            <div class="file-actions">
+                                <button class="download-btn" data-file="人教A版数学高二下册试卷" data-url="https://www.123pan.com/s/123476">
+                                    <i class="fas fa-download"></i> 下载
+                                </button>
+                                <div class="action-btn"><i class="fas fa-eye"></i></div>
+                            </div>
+                        </div>
+                        <div class="file-card" data-type="exams" data-stage="senior" data-grade="12" data-version="renjiao">
+                            <div class="file-icon"><i class="fas fa-file-pdf"></i></div>
+                            <h4 class="file-name">人教A版数学高三上册试卷</h4>
+                            <div class="file-meta"><span>PDF文档</span><span>8.0 MB</span></div>
+                            <div class="file-actions">
+                                <button class="download-btn" data-file="人教A版数学高三上册试卷" data-url="https://www.123pan.com/s/123477">
+                                    <i class="fas fa-download"></i> 下载
+                                    </button>
+                                    <div class="action-btn"><i class="fas fa-eye"></i></div>
+                                </div>
+                            </div>
+                            <div class="file-card" data-type="exams" data-stage="senior" data-grade="12" data-version="renjiao">
+                                <div class="file-icon"><i class="fas fa-file-pdf"></i></div>
+                                <h4 class="file-name">人教A版数学高三下册试卷</h4>
+                                <div class="file-meta"><span>PDF文档</span><span>8.0 MB</span></div>
+                                <div class="file-actions">
+                                    <button class="download-btn" data-file="人教A版数学高三下册试卷" data-url="https://www.123pan.com/s/123478">
+                                        <i class="fas fa-download"></i> 下载
+                                    </button>
+                                    <div class="action-btn"><i class="fas fa-eye"></i></div>
+                                </div>
+                            </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 下载通知 -->
+    <div class="download-notification" id="downloadNotification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText">文件下载已开始</span>
+    </div>
+
+    <script>
+        // 登录验证
+        function handleLogin() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            if ((username === '黄老师' && password === '123456') || (username === '韩老师' && password === '123456')) {
+                document.getElementById('loginPage').style.display = 'none';
+                document.getElementById('mainPage').style.display = 'flex';
+                // 初始化主页面功能
+                initMainPage();
+            } else {
+                alert('账号或密码错误！');
+            }
+        }
+
+        // 初始化主页面功能
+        function initMainPage() {
+            // 侧边栏导航点击事件
+            const navItems = document.querySelectorAll('.sidebar-nav a');
+            navItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    // 移除所有导航项的active类
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    // 为当前点击的导航项添加active类
+                    this.classList.add('active');
+
+                    // 获取数据部分并更新内容标题
+                    const section = this.getAttribute('data-section');
+                    const contentTitle = document.getElementById('contentTitle');
+
+                    // 根据部分更新标题
+                    const titles = {
+                        'home': '教学资源中心',
+                        'textbooks': '电子课本',
+                        'lessons': '电子教案',
+                        'ppt': '课件PPT',
+                        'exercises': '随堂练习',
+                        'tests': '单元测试',
+                        'exams': '电子试卷',
+                        'settings': '系统设置'
+                    };
+
+                    contentTitle.textContent = titles[section] || '教学资源中心';
+
+                    // 筛选显示对应类型的文件
+                    filterFilesByType(section);
+                });
+            });
+
+            // 下载按钮事件
+            const downloadButtons = document.querySelectorAll('.download-btn');
+            downloadButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const fileName = this.getAttribute('data-file');
+                    const fileUrl = this.getAttribute('data-url');
+
+                    // 显示下载通知
+                    showDownloadNotification(`正在下载: ${fileName}`);
+
+                    // 模拟下载过程
+                    simulateDownload(fileUrl, fileName);
+                });
+            });
+
+            // 通知按钮事件
+            const notificationBtn = document.querySelector('.notification-btn');
+            notificationBtn.addEventListener('click', function() {
+                alert('您有3条新通知');
+            });
+
+            // 视图切换按钮事件
+            const cardViewBtn = document.getElementById('cardViewBtn');
+            const listViewBtn = document.getElementById('listViewBtn');
+            const fileList = document.getElementById('fileList');
+
+            cardViewBtn.addEventListener('click', function() {
+                cardViewBtn.classList.add('active');
+                listViewBtn.classList.remove('active');
+                fileList.classList.remove('list-view');
+            });
+
+            listViewBtn.addEventListener('click', function() {
+                listViewBtn.classList.add('active');
+                cardViewBtn.classList.remove('active');
+                fileList.classList.add('list-view');
+            });
+
+            // 筛选区搜索按钮事件
+            const searchBtn = document.getElementById('searchBtn');
+            searchBtn.addEventListener('click', function() {
+                // 获取筛选条件
+                const stage = document.getElementById('stageFilter').value;
+                const grade = document.getElementById('gradeFilter').value;
+                const version = document.getElementById('versionFilter').value;
+                const type = document.getElementById('typeFilter').value;
+
+                // 获取搜索关键词
+                const searchText = document.getElementById('headerSearchInput').value.trim().toLowerCase();
+
+                // 执行筛选
+                filterFiles(stage, grade, version, type, searchText);
+            });
+
+            // 右上角搜索框事件
+            const headerSearchInput = document.getElementById('headerSearchInput');
+            headerSearchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    // 获取筛选条件
+                    const stage = document.getElementById('stageFilter').value;
+                    const grade = document.getElementById('gradeFilter').value;
+                    const version = document.getElementById('versionFilter').value;
+                    const type = document.getElementById('typeFilter').value;
+
+                    // 获取搜索关键词
+                    const searchText = this.value.trim().toLowerCase();
+
+                    // 执行筛选
+                    filterFiles(stage, grade, version, type, searchText);
+                }
+            });
+        }
+
+        // 根据类型筛选文件
+        function filterFilesByType(type) {
+            const fileCards = document.querySelectorAll('.file-card');
+            let hasResults = false;
+
+            fileCards.forEach(card => {
+                if (type === 'home') {
+                    // 首页显示所有文件
+                    card.style.display = 'block';
+                    hasResults = true;
+                } else {
+                    // 其他页面只显示对应类型的文件
+                    if (card.getAttribute('data-type') === type) {
+                        card.style.display = 'block';
+                        hasResults = true;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                }
+            });
+
+            // 显示或隐藏无结果提示
+            showNoResultsMessage(!hasResults);
+        }
+
+        // 根据多个条件筛选文件
+        function filterFiles(stage, grade, version, type, searchText = '') {
+            const fileCards = document.querySelectorAll('.file-card');
+            let hasResults = false;
+
+            fileCards.forEach(card => {
+                const cardStage = card.getAttribute('data-stage');
+                const cardGrade = card.getAttribute('data-grade');
+                const cardVersion = card.getAttribute('data-version');
+                const cardType = card.getAttribute('data-type');
+                const fileName = card.querySelector('.file-name').textContent.toLowerCase();
+
+                // 检查是否匹配筛选条件
+                const stageMatch = stage === 'all' || cardStage === stage;
+                const gradeMatch = grade === 'all' || cardGrade === grade;
+                const versionMatch = version === 'all' || cardVersion === version;
+                const typeMatch = type === 'all' || cardType === type;
+                const searchMatch = !searchText || fileName.includes(searchText);
+
+                // 如果所有条件都匹配，则显示文件卡片
+                if (stageMatch && gradeMatch && versionMatch && typeMatch && searchMatch) {
+                    card.style.display = 'block';
+                    hasResults = true;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // 显示或隐藏无结果提示
+            showNoResultsMessage(!hasResults);
+        }
+
+        // 显示或隐藏无结果提示
+        function showNoResultsMessage(show) {
+            // 检查是否已存在无结果提示
+            let noResultsElement = document.getElementById('noResultsMessage');
+
+            if (show) {
+                if (!noResultsElement) {
+                    // 创建无结果提示元素
+                    noResultsElement = document.createElement('div');
+                    noResultsElement.id = 'noResultsMessage';
+                    noResultsElement.className = 'no-results';
+                    noResultsElement.innerHTML = `
+                        <i class="fas fa-search"></i>
+                        <p>没有找到相关资源，请尝试其他搜索条件</p>
+                    `;
+
+                    // 将提示添加到文件列表
+                    document.getElementById('fileList').appendChild(noResultsElement);
+                }
+            } else if (noResultsElement) {
+                // 移除无结果提示
+                noResultsElement.remove();
+            }
+        }
+
+        // 显示下载通知
+        function showDownloadNotification(message) {
+            const notification = document.getElementById('downloadNotification');
+            const notificationText = document.getElementById('notificationText');
+
+            notificationText.textContent = message;
+            notification.classList.add('show');
+
+            // 3秒后隐藏通知
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // 模拟下载过程
+        function simulateDownload(url, filename) {
+            // 在实际应用中，这里应该直接重定向到下载URL
+            // window.location.href = url;
+
+            // 由于123云盘需要登录等验证，这里使用模拟方式
+            console.log(`从 ${url} 下载文件: ${filename}`);
+
+            // 创建一个虚拟的链接并触发点击
+            const link = document.createElement('a');
+            link.href = url;
+            link.target = '_blank';
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>
